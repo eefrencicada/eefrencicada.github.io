@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────────
+# Continuous validation — Efren Cigala, Professional Portfolio
+# ─────────────────────────────────────────────────────────────────
+# Validates the single-file build on every push and pull request.
+# The document is checked with html-validate (recommended ruleset);
+# the same command can be run locally before committing:
+#
+#   npx html-validate@11 index.html
+# ─────────────────────────────────────────────────────────────────
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    name: HTML validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate index.html
+        run: npx --yes html-validate@11 index.html

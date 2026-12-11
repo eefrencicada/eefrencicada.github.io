@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<!--
+  ─────────────────────────────────────────────────────────────────
+  Efren Cigala — Professional Portfolio (single-file build)
+  ─────────────────────────────────────────────────────────────────
+  Description : Static portfolio site. HTML, CSS and JavaScript in a
+                single document; no frameworks, no build step, no
+                external runtime dependencies.
+  Author      : Efren Cigala (github.com/eefrencicada)
+  Version     : v.1.0.0 — first official release, 2026-12-10
+  Deployment  : GitHub Pages (static hosting)
+  ─────────────────────────────────────────────────────────────────
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-22ycCQnF0bCz8vw7F8DF7vbDKJx2z4aw6zwf2E8wW0k=' 'sha256-PGR8CqomkNXKFUpcuPTIktMOapFGDIb2NICfF8qq/Q8=' 'sha256-rN1ga42M6XtqB57PIN39TjpkMx5u/IrvxSJA45Z3eLc='; style-src 'sha256-awNL+tCNHvSFwv+86w/5tI3u6or53Dt6gedxKIEBmnc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Efren Cigala — HVAC Site Supervisor & software developer on Linux. Software that touches the physical world: OT, GUIs and apps for HVAC & energy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eefrencicada.github.io/">
+<meta property="og:title" content="Efren Cigala — HVAC Site Supervisor | Software + Energy">
+<meta property="og:description" content="Efren Cigala — HVAC Site Supervisor & software developer on Linux. Software that touches the physical world: OT, GUIs and apps for HVAC & energy.">
+<meta property="og:image" content="https://eefrencicada.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Efren Cigala — HVAC Site Supervisor | Software + Energy">
+<meta name="twitter:description" content="Efren Cigala — HVAC Site Supervisor & software developer on Linux. Software that touches the physical world: OT, GUIs and apps for HVAC & energy.">
+<meta name="twitter:image" content="https://eefrencicada.github.io/assets/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Efren Cigala",
+  "url": "https://eefrencicada.github.io/",
+  "image": "https://eefrencicada.github.io/assets/og-image.jpg",
+  "jobTitle": ["HVAC Site Supervisor", "Software Developer"],
+  "worksFor": { "@type": "Organization", "name": "Express Air" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Monterrey",
+    "addressRegion": "Nuevo León",
+    "addressCountry": "MX"
+  },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Universidad Ciudadana de Nuevo León" },
+    { "@type": "CollegeOrUniversity", "name": "Universidad Abierta y a Distancia de México" }
+  ],
+  "knowsAbout": ["HVAC", "Software Development", "Linux", "Energy Systems"],
+  "sameAs": [
+    "https://github.com/eefrencicada",
+    "https://www.linkedin.com/in/erik-efren-cigala-mu%C3%B1iz-791066213",
+    "https://www.youtube.com/@EfrenCigalaTech"
+  ]
+}
+</script>
+<meta name="theme-color" content="#000000"><!-- Design tokens are defined in the stylesheet below. -->
+<link rel="preload" href="assets/fonts/Orbitron-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='26' y='44' font-family='monospace' font-size='36' font-weight='bold' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3Ccircle cx='47' cy='40' r='6' fill='%23e10600'/%3E%3C/svg%3E">
+<title>Efren Cigala — HVAC Site Supervisor | Software + Energy</title>
+<style>
+  /* ───────────────────────────────────────────────────────────────
+     Stylesheet index
+       01 · Design tokens, base reset and accessibility utilities
+       02 · Header and navigation
+       03 · Hero and primary content
+       04 · Intro sequence (initial state)
+       05 · Marquee
+       06 · Sections and reusable components
+       07 · About — media component
+       08 · Motion: entrance, reveal and parallax support
+       09 · Responsive rules
+       10 · Reduced-motion accessibility
+     ─────────────────────────────────────────────────────────────── */
+
+  /* ── 01 · Design tokens, base reset and accessibility utilities ──
+     Single source of truth for colour, spacing, radii and
+     stacking, so no component hard-codes a design value. The
+     reset below removes user-agent variance: every element
+     starts from the same box. */
+
+  :root {
+    /* Palette — "Beryllium Rojo": pure black, brand red and white.
+       Yellow is reserved for status signalling. */
+    --bg: #000;
+    --surface: #0d0d0d;
+    --surface2: #161616;
+    --red: #e10600;
+    --red-bright: #ff5a4d;
+    --white: #fff;
+    --muted: #b8b8b8;
+    --yellow: #ffc400;
+    --border: #262626;
+
+    /* Spacing scale, applied to margins, padding, gaps and inset
+       offsets. Component-internal sizes stay literal: they belong
+       to the component, not to the layout rhythm. */
+    --space-1: 6px;
+    --space-2: 8px;
+    --space-3: 10px;
+    --space-4: 12px;
+    --space-5: 14px;
+    --space-6: 16px;
+    --space-7: 18px;
+    --space-8: 22px;
+
+    /* Corner radii. One-off radii stay literal where they scale
+       with a component (the compact scroll-hint mouse, §09). */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* Layout constants. The header height is subtracted from the
+       hero sizing so the first viewport is filled exactly, below
+       the sticky header. The scroll offset keeps anchored sections
+       clear of that header. */
+    --header-height: 57px;
+    --scroll-offset: 70px;
+
+    /* Easing shared by the entrance and reveal systems. */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    /* Stacking scale, lowest to highest. */
+    --z-below: -1;
+    --z-base: 0;
+    --z-raised: 1;
+    --z-hint: 3;
+    --z-header: 10;
+    --z-progress: 50;
+  }
+
+  /* Display typeface, self-hosted so the document issues no
+     external requests. */
+  @font-face {
+    font-family: "Orbitron";
+    src: url("assets/fonts/Orbitron-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--white);
+
+    background: var(--bg);
+  }
+
+  /* Positioned so the hero background layer anchors to the main
+     region. */
+  main {
+    position: relative;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  /* Keyboard focus remains visible on the dark theme; the
+     indicator is limited to :focus-visible so pointer interaction
+     is unaffected. */
+  a:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  /* Content exposed to assistive technology only. */
+  .sr-only {
+    position: absolute;
+
+    overflow: hidden;
+
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+
+    white-space: nowrap;
+
+    border: 0;
+    clip: rect(0 0 0 0);
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── 02 · Header and navigation ──
+     Sticky header and primary navigation. This section also hosts
+     the reading progress bar, whose width is driven by the
+     behaviour module on scroll. */
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    background: rgb(0 0 0 / 0.92);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: var(--space-5) 0;
+  }
+
+  .logo {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .logo span {
+    color: var(--red);
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--space-8);
+
+    font-size: 0.92rem;
+    list-style: none;
+    color: var(--muted);
+  }
+
+  nav ul a {
+    color: var(--muted);
+  }
+
+  nav ul a:hover {
+    color: var(--white);
+  }
+
+  /* Reading progress bar; its width is driven by the behaviour
+     module on scroll. */
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-progress);
+
+    width: 0;
+    height: 3px;
+
+    background: var(--red);
+  }
+
+  /* ── 03 · Hero and primary content ──
+     The first-viewport composition: a grid stage for the
+     glyph-rain canvas, the typed headline, the lead paragraph
+     and the calls to action. */
+
+  /* The hero is a stacking context of its own so the background
+     canvas can never paint over later sections. It is marked up
+     as a section, so the section border is reset here: no rule
+     may appear above the hero. */
+  .hero {
+    position: relative;
+    z-index: var(--z-base);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: center;
+    align-content: center;
+    overflow: hidden;
+
+    min-height: calc(100svh - var(--header-height));
+    padding: 64px 0 48px;
+
+    background: transparent;
+    border-top: 0;
+  }
+
+  /* Foreground layers sit above the background canvas. */
+  .hero > * {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  /* Glyph-rain canvas. It is oversized (top -18%, height 136%) so
+     the parallax translation never exposes an edge. Declared after
+     the child rule above so the canvas keeps its own positioning
+     and base stacking level. Its opacity transition belongs to the
+     intro reveal (§04). */
+  .hero canvas {
+    position: absolute;
+    top: -18%;
+    left: 0;
+    z-index: var(--z-base);
+    pointer-events: none;
+
+    width: 100%;
+    height: 136%;
+
+    opacity: 0.3;
+
+    transition: opacity 1.6s ease;
+    will-change: transform;
+  }
+
+  .kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  h1 {
+    margin: var(--space-4) 0;
+
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    line-height: 1.05;
+  }
+
+  h1 span {
+    color: var(--red);
+  }
+
+  /* The first typed segment stays white; the accent colour is
+     carried by the second segment through the h1 span rule. */
+  #headline-lead {
+    color: var(--white);
+  }
+
+  .lead {
+    max-width: 34rem;
+
+    font-size: 1.12rem;
+    color: var(--muted);
+  }
+
+  .lead strong {
+    color: var(--white);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    margin-top: 26px;
+  }
+
+  .btn {
+    padding: var(--space-4) var(--space-8);
+
+    font-weight: 700;
+    color: var(--white);
+
+    background: var(--red);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+
+    margin-top: var(--space-8);
+  }
+
+  .fact {
+    padding: var(--space-1) var(--space-5);
+
+    font-size: 0.85rem;
+    color: var(--muted);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+  }
+
+  /* ── 04 · Intro sequence (initial state) ──
+     The document loads on a black viewport with scroll locked.
+     Every region outside the hero stays transparent until the
+     reveal; the opacity transitions declared here give the reveal
+     its fade. */
+
+  body.intro-active {
+    overflow: hidden;
+  }
+
+  body.intro-active header,
+  body.intro-active .marquee,
+  body.intro-active main section:not(.hero),
+  body.intro-active footer {
+    opacity: 0;
+  }
+
+  header,
+  .marquee,
+  main section:not(.hero),
+  footer {
+    transition: opacity 1.1s ease;
+  }
+
+  body.intro-active .hero .kicker,
+  body.intro-active .hero .lead,
+  body.intro-active .hero .cta,
+  body.intro-active .hero .facts {
+    opacity: 0;
+    animation: none;
+  }
+
+  .hero .kicker,
+  .hero .lead,
+  .hero .cta,
+  .hero .facts {
+    transition: opacity 1s ease;
+  }
+
+  body.intro-active .hero h1 {
+    animation: none;
+  }
+
+  body.intro-active .hero canvas {
+    opacity: 0;
+  }
+
+  /* Typing caret, present only while the headline is written. */
+  .caret {
+    display: inline-block;
+
+    width: 3px;
+    height: 0.88em;
+    margin-left: 3px;
+
+    vertical-align: -0.06em;
+
+    background: var(--red);
+
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* The final period blinks exactly three times before the reveal. */
+  #headline-period.blink {
+    animation: blink 0.45s steps(1) 3;
+  }
+
+  /* Scroll hint: revealed with the page, dismissed on first
+     scroll. Purely decorative, hence pointer-events: none. */
+  .hero > .scroll-hint {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    z-index: var(--z-hint);
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease;
+    transform: translateX(-50%);
+  }
+
+  .hero > .scroll-hint.visible {
+    opacity: 1;
+  }
+
+  .hero > .scroll-hint .mouse {
+    position: relative;
+
+    display: block;
+
+    width: 25px;
+    height: 42px;
+
+    border: 1.5px solid rgb(255 255 255 / 0.6);
+    border-radius: var(--radius-md);
+  }
+
+  .hero > .scroll-hint .wheel {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+
+    background: var(--red);
+    border-radius: 4px;
+
+    animation: wheel 2.1s ease-in-out infinite;
+  }
+
+  @keyframes wheel {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    55% {
+      opacity: 0;
+      transform: translateY(13px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+
+  .hero > .scroll-hint.hidden {
+    opacity: 0;
+  }
+
+  /* ── 05 · Marquee ──
+     Infinite technology ticker below the hero. The track content
+     is duplicated by the behaviour module; the -50% translation
+     declared here is what makes the loop seamless. */
+
+  /* The marquee paints its own background and stacking level so
+     the hero canvas cannot show through while scrolling. */
+  .marquee {
+    position: relative;
+    z-index: var(--z-raised);
+
+    overflow: hidden;
+
+    padding: var(--space-5) 0;
+
+    white-space: nowrap;
+
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .marquee-track {
+    display: inline-block;
+
+    font-family: Orbitron, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--white);
+
+    animation: scrollx 26s linear infinite;
+  }
+
+  .marquee-track b {
+    color: var(--red);
+  }
+
+  @keyframes scrollx {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ── 06 · Sections and reusable components ──
+     Shared section scaffolding: vertical rhythm, an opaque
+     background and a stacking level above the hero canvas. The
+     card, chip and column primitives below are reused by every
+     content block. */
+
+  section {
+    position: relative;
+    z-index: var(--z-raised);
+
+    scroll-margin-top: var(--scroll-offset);
+    padding: 44px 0;
+
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  h2 {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: var(--space-2);
+
+    font-size: 1.7rem;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  /* The underline expands only while the section carries the
+     reveal state applied by the behaviour module. */
+  h2::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--red);
+
+    transition: width 0.8s var(--ease-out);
+  }
+
+  section.in h2::after {
+    width: 100%;
+  }
+
+  .sub {
+    max-width: 44rem;
+    margin-bottom: 24px;
+
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .card {
+    padding: var(--space-8);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .card h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .stack-line {
+    margin-top: var(--space-3);
+  }
+
+  .card .tag {
+    display: inline-block;
+
+    margin-top: var(--space-4);
+
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+
+  .card .links {
+    display: flex;
+    gap: var(--space-5);
+
+    margin-top: var(--space-5);
+
+    font-size: 0.9rem;
+  }
+
+  .card .links a {
+    font-weight: 600;
+    color: var(--red);
+  }
+
+  /* Reserved catalogue slots stay subdued until the project is
+     published. */
+  .card.empty {
+    border-style: dashed;
+    opacity: 0.85;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .chip {
+    padding: var(--space-2) var(--space-6);
+
+    font-weight: 600;
+
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  footer {
+    position: relative;
+    z-index: var(--z-raised);
+
+    padding: 40px 0 56px;
+
+    color: var(--muted);
+
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  footer strong {
+    color: var(--white);
+  }
+
+  /* ── 07 · About — media component ──
+     Two-column About layout: running text and cards on the left,
+     the portrait component — frame, ambient glow and caption —
+     on the right. */
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  #about .sub {
+    font-size: 1.04rem;
+    line-height: 1.65;
+  }
+
+  .about-photo {
+    position: relative;
+    z-index: var(--z-raised);
+
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .about-photo-frame {
+    position: relative;
+
+    animation: photo-enter 1s var(--ease-out) both 0.1s;
+  }
+
+  @keyframes photo-enter {
+    from {
+      opacity: 0;
+      transform: translateX(-56px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* The floaty keyframes are defined in §08 with the motion
+     system; keyframe lookup is document-wide. */
+  .about-photo img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    animation: floaty 6s ease-in-out infinite 1.1s;
+  }
+
+  /* Ambient glow behind the portrait. The inset keeps the blurred
+     layer inside the component box so it never bleeds over the
+     neighbouring column. */
+  .about-photo::before {
+    content: "";
+    position: absolute;
+    inset: 12% 0 6% 0;
+    z-index: var(--z-below);
+
+    background: radial-gradient(ellipse at center, rgb(225 6 0 / 0.3), transparent 65%);
+    filter: blur(28px);
+
+    animation: photo-glow 4.5s ease-in-out infinite;
+  }
+
+  @keyframes photo-glow {
+    0%, 100% {
+      opacity: 0.65;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* The caption sizes to its content and is capped at the portrait
+     width. Its text colour is inherited from the body rule, so it
+     is not restated here. */
+  .about-photo-caption {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-3) auto 0;
+    padding: 7px var(--space-6);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-align: center;
+
+    background: rgb(0 0 0 / 0.85);
+    border: 1px solid var(--red);
+    border-radius: var(--radius-pill);
+  }
+
+  .about-photo-caption span {
+    color: var(--red);
+  }
+
+  /* ── 08 · Motion: entrance, reveal and parallax support ──
+     Interactive transitions are declared in this section, after
+     .reveal, because they share its specificity and must win the
+     cascade tie on elements that carry both classes — cards and
+     chips are reveal targets. Parallax is script-driven; its only
+     stylesheet support is will-change on the canvas (§03). */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero .kicker,
+  .hero h1,
+  .hero .lead,
+  .hero .cta,
+  .hero .facts {
+    animation: rise 0.8s var(--ease-out) both;
+  }
+
+  .hero h1 {
+    animation-delay: 0.08s;
+  }
+
+  .hero .lead {
+    animation-delay: 0.16s;
+  }
+
+  .hero .cta {
+    animation-delay: 0.24s;
+  }
+
+  .hero .facts {
+    animation-delay: 0.32s;
+  }
+
+  /* Scroll-driven reveal. The per-element stagger delay arrives
+     through the --d custom property, set by the behaviour module.
+     The transition shorthand must precede its transition-delay
+     longhand; the ordering convention then places transform last,
+     as the closing motion property. */
+  .reveal {
+    opacity: 0;
+
+    transition: opacity 0.7s ease, transform 0.7s var(--ease-out);
+    transition-delay: var(--d, 0s);
+    transform: translateY(30px);
+  }
+
+  .reveal.in {
+    opacity: 1;
+
+    transform: none;
+  }
+
+  .card {
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    will-change: transform;
+  }
+
+  .card:hover {
+    border-color: var(--red);
+    box-shadow: 0 18px 40px rgb(225 6 0 / 0.16);
+
+    transform: translateY(-4px);
+  }
+
+  .btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn:hover {
+    box-shadow: 0 12px 28px rgb(225 6 0 / 0.35);
+
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .chip {
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .chip:hover {
+    border-color: var(--red);
+
+    transform: translateY(-3px);
+  }
+
+  @keyframes floaty {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .facts .fact {
+    animation: floaty 5s ease-in-out infinite;
+  }
+
+  .facts .fact:nth-child(2) {
+    animation-delay: 1s;
+  }
+
+  .facts .fact:nth-child(3) {
+    animation-delay: 2s;
+  }
+
+  .facts .fact:nth-child(4) {
+    animation-delay: 3s;
+  }
+
+  /* ── 09 · Responsive rules ──
+     Media queries stay after the base rules they override, in the
+     order wide → narrow → short. Breakpoint values cannot be
+     expressed as custom properties in CSS, so they are kept as
+     literals and used consistently: 901 / 761–900 / 760 / 560. */
+
+  @media (min-width: 901px) {
+    .about-layout {
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+    }
+
+    .about-photo {
+      position: sticky;
+      top: 96px;
+
+      max-width: 340px;
+    }
+
+    /* About cards form a two-over-one pyramid on wide screens. */
+    #about .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    #about .grid .card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .hero {
+      align-content: center;
+
+      min-height: calc(100svh - var(--header-height));
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 900px) {
+    .about-layout {
+      grid-template-columns: 1fr 260px;
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero,
+    .cols {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+    }
+
+    /* Navigation collapses on narrow screens; the sections remain
+       reachable by scrolling. */
+    nav ul {
+      display: none;
+    }
+
+    .hero {
+      padding-top: var(--space-7);
+      padding-bottom: 30px;
+    }
+
+    .hero h1 {
+      margin: var(--space-2) 0;
+    }
+
+    .hero .lead {
+      margin-top: var(--space-1);
+
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .hero .cta {
+      flex-wrap: nowrap;
+      gap: var(--space-2);
+
+      margin-top: var(--space-3);
+    }
+
+    .hero .cta .btn {
+      padding: var(--space-3) var(--space-5);
+
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .hero .facts {
+      margin-top: var(--space-4);
+    }
+
+    .fact {
+      padding: 5px var(--space-3);
+
+      font-size: 0.78rem;
+    }
+
+    .hero > .scroll-hint {
+      bottom: var(--space-7);
+    }
+  }
+
+  @media (orientation: portrait) and (max-width: 760px) {
+    .about-photo {
+      max-width: 260px;
+    }
+  }
+
+  /* Compact landscape (short viewports): the complete hero must
+     fit the first viewport, so spacing and secondary elements are
+     compacted; the headline scale is intentionally preserved. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .hero {
+      gap: var(--space-6);
+
+      min-height: 0;
+      padding: var(--space-7) 0 46px;
+    }
+
+    .hero .kicker {
+      font-size: 0.74rem;
+    }
+
+    .hero h1 {
+      margin: var(--space-1) 0;
+    }
+
+    .hero .lead {
+      max-width: none;
+
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .hero .cta {
+      margin-top: var(--space-3);
+    }
+
+    .btn {
+      padding: var(--space-3) 20px;
+    }
+
+    .hero .facts {
+      gap: var(--space-2);
+
+      margin-top: var(--space-4);
+    }
+
+    .fact {
+      padding: var(--space-1) 13px;
+
+      font-size: 0.8rem;
+    }
+
+    .hero > .scroll-hint {
+      bottom: var(--space-4);
+    }
+
+    .hero > .scroll-hint .mouse {
+      width: 20px;
+      height: 33px;
+
+      border-radius: 11px;
+    }
+
+    .hero > .scroll-hint .wheel {
+      top: 5px;
+
+      height: 6px;
+    }
+  }
+
+  /* ── 10 · Reduced-motion accessibility ──
+     When the user prefers reduced motion, all animation and
+     transition is disabled and revealed content is shown in its
+     final state immediately. */
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .reveal {
+      opacity: 1;
+
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body class="intro-active">
+<div id="progress"></div>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">EFREN<span>.</span>CIGALA</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#build">What I build</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
+    <div id="hero-content">
+      <div class="kicker">Monterrey, México · Open to opportunities</div>
+      <h1><span class="sr-only">Software that touches the physical world.</span><span id="headline-lead" aria-hidden="true"></span><span id="headline-tail" aria-hidden="true"></span><span id="headline-period" aria-hidden="true"></span></h1>
+      <p class="lead"><strong>HVAC Site Supervisor</strong> building software on Linux at the intersection of <strong>OT, GUIs and Apps</strong> for HVAC &amp; energy. Real field experience + code — not just theory.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/eefrencicada" target="_blank" rel="noopener noreferrer">View GitHub →</a>
+        <a class="btn ghost" href="#projects">See projects</a>
+      </div>
+      <div class="facts">
+        <span class="fact">Java · Python · SQL</span>
+        <span class="fact">Linux / KDE / Qt</span>
+        <span class="fact">HVAC &amp; Energy domain</span>
+        <span class="fact">UCNL · UnADM student</span>
+      </div>
+    </div>
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span class="mouse"><span class="wheel"></span></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section id="about">
+    <h2>About <span>me</span></h2>
+    <div class="about-layout">
+      <div>
+        <p class="sub">I supervise real HVAC installations on site by day and study two degrees in parallel. That combination is my edge: I build tools for problems I have actually stood in front of, on a roof, with a manifold in hand.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>🏗️ Field first</h3>
+            <p>HVAC Site Supervisor — supervising installations, materials and crews on real projects in Nuevo León.</p>
+          </div>
+          <div class="card">
+            <h3>💻 Software core</h3>
+            <p>Software Development Engineering student at UCNL. Java, Python and SQL, built and daily-driven on Linux.</p>
+          </div>
+          <div class="card">
+            <h3>🌱 Energy &amp; environment</h3>
+            <p>Environmental Technology student at UnADM — the specialization layer over software + HVAC.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-photo">
+        <div class="about-photo-frame">
+          <picture>
+            <source srcset="assets/torso.webp" type="image/webp">
+            <img src="assets/torso.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Efren Cigala — torso portrait in a red sweater on a black background">
+          </picture>
+          <span class="about-photo-caption">EFREN CIGALA <span>·</span> SITE SUPERVISOR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <h2>What I <span>build</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Linux</h3>
+        <p>Tools, automation and custom setups for work and devices. Arch Linux daily driver, postmarketOS on mobile.</p>
+      </div>
+      <div class="card">
+        <h3>OT</h3>
+        <p>Software that touches hardware: HVAC systems, sensors, embedded (ESP32) and computer vision.</p>
+      </div>
+      <div class="card">
+        <h3>GUIs</h3>
+        <p>Desktop and mobile interfaces with KDE / Qt / PySide6 — built for gloved hands and bright sun, not just desks.</p>
+      </div>
+      <div class="card">
+        <h3>Apps</h3>
+        <p>Practical apps for field work: inventory, clients, maintenance and daily planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tech <span>stack</span></h2>
+    <div class="chips">
+      <span class="chip">Java</span>
+      <span class="chip">Python</span>
+      <span class="chip">SQL / SQLite</span>
+      <span class="chip">Linux (Arch)</span>
+      <span class="chip">Git &amp; GitHub</span>
+      <span class="chip">Qt / PySide6</span>
+      <span class="chip">KDE Plasma</span>
+      <span class="chip">Odoo integration</span>
+      <span class="chip">ESP32 / Embedded</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured <span>projects</span></h2>
+    <p class="sub">Curated by value for an employer, not by date: first what solves a real problem, then the bridge to automation, then the Linux base. Cards marked “In progress” are being built now — links activate when the code is public.</p>
+    <div class="grid" id="project-grid"></div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; <span>path</span></h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Ing. en Desarrollo de Software — UCNL</h3>
+        <p>Universidad Ciudadana de Nuevo León · In progress</p>
+      </div>
+      <div class="card">
+        <h3>Lic. en Tecnología Ambiental — UnADM</h3>
+        <p>Universidad Abierta y a Distancia de México · Starting Jan 2027</p>
+      </div>
+      <div class="card">
+        <h3>The hybrid profile</h3>
+        <p>Software as the core, energy as the specialization, HVAC as the domain. Target: software for energy &amp; building systems.</p>
+      </div>
+      <div class="card">
+        <h3>Working in English</h3>
+        <p>Building my portfolio and documentation in English, aiming at nearshore remote roles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s <span>talk</span></h2>
+    <p class="sub">The fastest way to see what I can do is my GitHub — every project there runs. I’m in Monterrey and available for conversations about HVAC software, energy tools and Linux.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/eefrencicada" target="_blank" rel="noopener noreferrer">github.com/eefrencicada →</a>
+      <a class="btn" href="https://www.linkedin.com/in/erik-efren-cigala-mu%C3%B1iz-791066213" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+      <a class="btn" href="https://www.youtube.com/@EfrenCigalaTech" target="_blank" rel="noopener noreferrer">YouTube →</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><strong>Efren Cigala</strong> · Monterrey, Nuevo León, Mexico · Built on Linux, hosted on GitHub Pages</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+  /**
+   * Project catalogue — single source of truth for the Projects section.
+   *
+   * Each entry is rendered as a card in declaration order. To publish a
+   * project, populate its fields, set `status` to "live" and provide the
+   * repository and/or demo URLs. Empty entries render as reserved slots.
+   *
+   * @typedef  {Object}   Project
+   * @property {string}   title        Display name.
+   * @property {string}   area         Category label.
+   * @property {string}   description  Summary, one or two sentences.
+   * @property {string[]} stack        Technology list.
+   * @property {string}   status       "live" | "building" | "planned".
+   * @property {string}   repo         Source repository URL (optional).
+   * @property {string}   demo         Live demo URL (optional).
+   */
+  const PROJECTS = [
+    { title:"MATERIA by C|GNUM", area:"HVAC & Energy", description:"My flagship project: inventory and evidence management for HVAC site work — stock, movements and site evidence, every record sealed. Full Linux/KDE system with analytics and two-way, version-agnostic Odoo sync (kardex, ABC analysis, rotation). Born from real site work at Express Air.", stack:["Python","PySide6","SQLite","Odoo"], status:"building", repo:"", demo:"" },
+    { title:"SIGNUM — Evidence Sealing Engine", area:"HVAC & Energy", description:"MATERIA's sealing engine: every field record — photo, supplier note, delivery — is hashed and chained into a tamper-evident chain of custody. The C|GNUM seal that makes site evidence verifiable.", stack:["Python","SHA-256","SQLite"], status:"building", repo:"", demo:"" },
+    { title:"MATERIA Field App — Mobile Capture", area:"HVAC & Energy", description:"The mobile front of MATERIA and its MVP: requisition-driven pickups with photo capture, one-tap checklists and offline-first operation — designed so a non-technical user can spot a problem at a glance.", stack:["Mobile","Offline-first","SQLite"], status:"building", repo:"", demo:"" },
+    { title:"MATERIA Vision — CV Verification", area:"HVAC & Energy", description:"MATERIA's verification layer: computer vision reads the supplier note and the delivered material from a photo and flags shortages or mismatches against the requisition — before anything reaches the site.", stack:["Python","OCR","Computer Vision"], status:"planned", repo:"", demo:"" },
+    { title:"MATERIA Sync — Odoo Bridge", area:"HVAC & Energy", description:"Two-way, version-agnostic bridge between MATERIA and Odoo: catalog and stock flow down, field movements flow up — idempotent, retryable and fully audited in the kardex.", stack:["Python","XML-RPC","Odoo"], status:"building", repo:"", demo:"" },
+    { title:"Vaylin — Daily Panel", area:"Linux & Systems", description:"Vaylin is my daily panel — part of my KDE customization ecosystem: studies, reminders, voice and focus for my KDE desktop (Arch) and my phone (postmarketOS/Nura), in one place.", stack:["Python","Qt","Linux"], status:"building", repo:"", demo:"" },
+    { title:"ESP32 Environmental Station", area:"OT / Automation", description:"Environmental monitoring station on ESP32: sensors, local logging and alerts — where my HVAC field work, environmental studies and embedded development meet.", stack:["ESP32","C++","Sensors"], status:"planned", repo:"", demo:"" },
+    { title:"Dark Side — Hand Tracking", area:"Software & Vision", description:"Hand tracking as an interface: computer vision turns hand gestures into system commands — the seed of a touchless control layer for my Linux desktop and phone.", stack:["Python","OpenCV","MediaPipe"], status:"building", repo:"", demo:"" },
+    { title:"Dark Side — KDE Customization Layer", area:"Linux & Systems", description:"A customization layer for KDE Plasma — theme, widgets and behaviors that reshape the desktop in the Dark Side visual language: black, red, and gesture-ready.", stack:["KDE Plasma","QML","Shell"], status:"planned", repo:"", demo:"" },
+    { title:"", area:"OT / Automation", description:"", stack:[], status:"planned", repo:"", demo:"" },
+    { title:"", area:"OT / Automation", description:"", stack:[], status:"planned", repo:"", demo:"" },
+    { title:"", area:"Linux & Systems", description:"", stack:[], status:"planned", repo:"", demo:"" }
+  ];
+  const LABEL = { live:"● Live", building:"● In progress", planned:"○ Coming soon" };
+  const grid = document.getElementById('project-grid');
+  PROJECTS.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'card' + (p.status === 'planned' ? ' empty' : '');
+
+    const heading = document.createElement('h3');
+    heading.textContent = p.title || 'New project';
+    card.appendChild(heading);
+
+    const summary = document.createElement('p');
+    summary.textContent = p.description || 'This space is reserved for an upcoming project. Details, stack and links will appear here when it is public.';
+    card.appendChild(summary);
+
+    if(p.stack.length){
+      const stackLine = document.createElement('p');
+      stackLine.className = 'stack-line';
+      stackLine.textContent = p.stack.join(' · ');
+      card.appendChild(stackLine);
+    }
+
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = p.area + ' — ' + LABEL[p.status];
+    card.appendChild(tag);
+
+    if(p.repo || p.demo){
+      const links = document.createElement('div');
+      links.className = 'links';
+      if(p.repo){
+        const a = document.createElement('a');
+        a.href = p.repo; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'Code →';
+        links.appendChild(a);
+      }
+      if(p.demo){
+        const a = document.createElement('a');
+        a.href = p.demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'Demo →';
+        links.appendChild(a);
+      }
+      card.appendChild(links);
+    }
+
+    grid.appendChild(card);
+  });
+})();
+</script>
+<script>
+/**
+ * Behaviour module — intro sequence, scroll-linked headline,
+ * scroll-driven reveal, marquee, hero canvas animation, reading
+ * progress and parallax.
+ * All motion is disabled when the user prefers reduced motion.
+ */
+(function(){
+'use strict';
+
+  /* Reload behaviour: a reload always restarts from the top of
+     the page, so the intro sequence plays from the beginning.
+     The browser's automatic scroll restoration is disabled for
+     this document and the position is reset before any system
+     starts. */
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+
+  /**
+   * Timing and tuning configuration for every animated system on
+   * the page. Durations are expressed in milliseconds unless the
+   * key states otherwise. The values are centralised here so the
+   * choreography can be reviewed and adjusted without reading
+   * the implementation.
+   */
+  const CONFIG = {
+    intro: {
+      typeLeadMs: 52,         // Typing interval, first headline segment.
+      typeTailMs: 62,         // Typing interval, second headline segment.
+      periodDelayMs: 220,     // Pause before the final period appears.
+      revealDelayMs: 1450,    // Reveal after the period blink (450 ms x 3 + margin).
+      cursorRemoveMs: 1400,   // Caret removal once the reveal starts.
+      failsafeMs: 6000,       // Guaranteed reveal if the sequence stalls.
+      hintHideScrollPx: 40    // Scroll distance that dismisses the scroll hint.
+    },
+    rain: {
+      tickMs: 50,             // Frame interval of the glyph rain.
+      fontSizePx: 16,         // Glyph cell size; also the column width.
+      fadeAlpha: 0.09,        // Trail fade applied on every frame.
+      highlightRatio: 0.04,   // Share of glyphs drawn in the bright tone.
+      resetThreshold: 0.976,  // Random gate that recycles a column.
+      resizeDebounceMs: 200   // Debounce for canvas re-measurement.
+    },
+    reveal: {
+      threshold: 0.12,        // Intersection ratio that triggers a reveal.
+      staggerCycle: 4,        // Elements per stagger group.
+      staggerStepS: 0.08,     // Delay increment inside a group, in seconds.
+      cleanupMs: 950          // Class cleanup after the transition ends.
+    },
+    parallax: {
+      backgroundFactor: 0.18, // Canvas layer speed relative to scroll.
+      contentFactor: -0.05    // Content layer counter-movement.
+    },
+    scrollType: {
+      rangeHeroRatio: 0.4,    // Share of the hero height over which the headline is fully deleted.
+      wordJumpGapChars: 8,    // Chase gap (chars) above which steps move word-wise, Ctrl+Backspace style.
+      charStepMs: 20,         // Base interval between single-character chase steps.
+      wordStepMs: 34,         // Interval between word-wise chase steps.
+      cadenceJitter: 0.45,    // Random ± share applied to the character-step interval (human cadence).
+      resizeDebounceMs: 200   // Debounce for re-measuring the deletion range on resize.
+    }
+  };
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The headline text, shared by the intro (which types it) and
+     the scroll-linked headline (which deletes and re-types it).
+     The final period is rendered by its own span and is not part
+     of either segment. */
+  const HEADLINE_LEAD = 'Software that touches the ';
+  const HEADLINE_TAIL = 'physical world';
+
+  /**
+   * Intro sequence. The document loads on a black viewport; the
+   * headline is typed character by character, the final period
+   * blinks three times, and the interface is then revealed together
+   * with the scroll indicator. A timed fallback guarantees the
+   * reveal if any step is interrupted.
+   */
+  function initIntro(){
+    const headlinePeriod = document.getElementById('headline-period');
+    const headlineLead = document.getElementById('headline-lead');
+    const headlineTail = document.getElementById('headline-tail');
+    const hint = document.getElementById('scrollHint');
+    const cursor = document.createElement('span');
+    cursor.className = 'caret';
+    let revealed = false;
+    function revealIntro(){
+      if(revealed) return; revealed = true;
+      document.body.classList.remove('intro-active');
+      if(hint) hint.classList.add('visible');
+      setTimeout(()=>{ cursor.remove(); }, CONFIG.intro.cursorRemoveMs);
+      // Dependent systems (the scroll-linked headline) arm only
+      // once the reveal has completed; the event is the contract.
+      document.dispatchEvent(new CustomEvent('intro:revealed'));
+    }
+    function typeHeadline(){
+      if(!headlineLead || !headlineTail || reduce){ if(headlineLead) headlineLead.textContent = HEADLINE_LEAD; if(headlineTail) headlineTail.textContent = HEADLINE_TAIL; if(headlinePeriod) headlinePeriod.textContent = '.'; revealIntro(); return; }
+      headlineLead.after(cursor);
+      let i = 0, j = 0;
+      const timerLead = setInterval(()=>{
+        headlineLead.textContent = HEADLINE_LEAD.slice(0, ++i);
+        if(i >= HEADLINE_LEAD.length){
+          clearInterval(timerLead);
+          headlineTail.after(cursor);
+          const timerTail = setInterval(()=>{
+            headlineTail.textContent = HEADLINE_TAIL.slice(0, ++j);
+            if(j >= HEADLINE_TAIL.length){
+              clearInterval(timerTail);
+              setTimeout(()=>{
+                if(headlinePeriod){ headlinePeriod.textContent = '.'; cursor.remove(); headlinePeriod.classList.add('blink'); }
+                setTimeout(revealIntro, CONFIG.intro.revealDelayMs);
+              }, CONFIG.intro.periodDelayMs);
+            }
+          }, CONFIG.intro.typeTailMs);
+        }
+      }, CONFIG.intro.typeLeadMs);
+    }
+    typeHeadline();
+    setTimeout(revealIntro, CONFIG.intro.failsafeMs); // Fallback: guarantee the reveal.
+  }
+
+  /* Marquee: the sequence is duplicated to achieve a seamless loop. */
+  function initMarquee(){
+    const words = ['JAVA','PYTHON','SQL','LINUX','HVAC','ENERGY','OT','KDE / Qt','ESP32','ODOO'];
+    const track = document.getElementById('marqueeTrack');
+    for(let round = 0; round < 2; round++){
+      words.forEach(w => {
+        track.append(' ' + w + ' ');
+        const separator = document.createElement('b');
+        separator.textContent = '·';
+        track.appendChild(separator);
+      });
+    }
+  }
+
+  /* Reveal system: sections and components enter in a staggered
+     cascade on scroll. The hero section is excluded: it is the
+     intro stage, not a reveal target. */
+  function initReveal(){
+    const targets = document.querySelectorAll('section:not(.hero), .card, .chip, .fact');
+    targets.forEach((el,i)=>{ el.classList.add('reveal'); el.style.setProperty('--d', (i % CONFIG.reveal.staggerCycle) * CONFIG.reveal.staggerStepS + 's'); });
+    const io = new IntersectionObserver(entries=>entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); setTimeout(()=>entry.target.classList.remove('reveal','in'), CONFIG.reveal.cleanupMs); } }),{threshold: CONFIG.reveal.threshold});
+    targets.forEach(el=>io.observe(el));
+  }
+
+  /* Hero background: matrix-style glyph rain (canvas, Orbitron, brand red).
+     Rendering pauses when the hero is off-screen or the tab is hidden.
+     Colours are read from the stylesheet tokens at runtime, so the
+     palette keeps a single source of truth in :root. */
+  function initRain(){
+    const cv = document.getElementById('rain-canvas');
+    const heroEl = document.getElementById('hero');
+    if(!cv || !heroEl) return;
+    const ctx = cv.getContext('2d');
+    const GLYPHS = 'EFRENCIGALA01<>/{}[]#$%&*+-=;:';
+    const FONT_SIZE_PX = CONFIG.rain.fontSizePx;
+    const tokens = getComputedStyle(document.documentElement);
+    const COLOUR_BG = tokens.getPropertyValue('--bg').trim();
+    const COLOUR_RED = tokens.getPropertyValue('--red').trim();
+    const COLOUR_RED_BRIGHT = tokens.getPropertyValue('--red-bright').trim();
+    const bgValue = parseInt(COLOUR_BG.slice(1), 16);
+    const FADE_FILL = 'rgba(' + ((bgValue >> 16) & 255) + ',' + ((bgValue >> 8) & 255) + ',' + (bgValue & 255) + ',' + CONFIG.rain.fadeAlpha + ')';
+    let cols = 0, drops = [], visible = true, timer = null;
+    function measure(){
+      const r = heroEl.getBoundingClientRect();
+      cv.width = Math.max(1, Math.floor(r.width));
+      cv.height = Math.max(1, Math.floor(r.height));
+      cols = Math.max(1, Math.floor(cv.width / FONT_SIZE_PX));
+      drops = Array.from({length: cols}, ()=> Math.floor(Math.random() * (cv.height / FONT_SIZE_PX)));
+      ctx.fillStyle = COLOUR_BG; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+    function step(){
+      ctx.fillStyle = FADE_FILL;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.font = '700 ' + FONT_SIZE_PX + 'px Orbitron, monospace';
+      for(let i = 0; i < cols; i++){
+        const ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        const x = i * FONT_SIZE_PX, y = drops[i] * FONT_SIZE_PX;
+        ctx.fillStyle = Math.random() < CONFIG.rain.highlightRatio ? COLOUR_RED_BRIGHT : COLOUR_RED;
+        ctx.fillText(ch, x, y);
+        if(y > cv.height && Math.random() > CONFIG.rain.resetThreshold) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    function start(){ if(!timer && !reduce) timer = setInterval(()=>{ if(visible && !document.hidden) step(); }, CONFIG.rain.tickMs); }
+    measure();
+    if(reduce){ for(let n = 0; n < 3; n++) step(); }
+    else if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ step(); start(); });
+    else { step(); start(); }
+    new IntersectionObserver(entries=>entries.forEach(entry=>{ visible = entry.isIntersecting; }), {threshold: 0}).observe(heroEl);
+    let rz; addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(measure, CONFIG.rain.resizeDebounceMs); });
+  }
+
+  /* Scroll effects. A single passive listener drives the scroll
+     hint dismissal, the reading progress bar and the hero
+     parallax, throttled through requestAnimationFrame. Under
+     reduced motion only the hint dismissal remains active. */
+  function initScrollEffects(){
+    const hint = document.getElementById('scrollHint');
+    const bar = document.getElementById('progress');
+    const rainCanvasEl = document.getElementById('rain-canvas');
+    const heroContentEl = document.getElementById('hero-content');
+    let ticking = false;
+    function onScroll(){
+      if(hint && scrollY > CONFIG.intro.hintHideScrollPx) hint.classList.add('hidden');
+      if(!reduce){
+        const h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.width = (h>0 ? (scrollY/h)*100 : 0) + '%';
+        // Parallax: the canvas layer translates slower than the page
+        // scroll while the content layer translates slightly faster,
+        // producing depth between background and foreground.
+        if(rainCanvasEl) rainCanvasEl.style.transform = 'translateY(' + (scrollY * CONFIG.parallax.backgroundFactor) + 'px)';
+        if(heroContentEl) heroContentEl.style.transform = 'translateY(' + (scrollY * CONFIG.parallax.contentFactor) + 'px)';
+      }
+      ticking = false;
+    }
+    addEventListener('scroll', ()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} }, {passive:true});
+    if(!reduce) onScroll();
+  }
+
+  /* Scroll-linked headline. Once the intro has revealed the page,
+     the headline is bound to the scroll position: scrolling down
+     deletes it, scrolling up re-types it, and at the top it is
+     always complete. The displayed text does not track the scroll
+     position rigidly — it chases it. Small gaps close one character
+     at a time with a slightly irregular cadence, the feel of a held
+     backspace key; large gaps, produced by a fast flick, close
+     word by word, the feel of Ctrl+Backspace. The chase loop runs
+     only while a gap exists and sleeps when the text has settled.
+     Under reduced motion the system stays disabled and the
+     headline remains complete. */
+  function initScrollTypewriter(){
+    if(reduce) return;
+    const heroEl = document.getElementById('hero');
+    const headlineLead = document.getElementById('headline-lead');
+    const headlineTail = document.getElementById('headline-tail');
+    const headlinePeriod = document.getElementById('headline-period');
+    if(!heroEl || !headlineLead || !headlineTail || !headlinePeriod) return;
+    const FULL = HEADLINE_LEAD + HEADLINE_TAIL + '.';
+    const LEAD_LEN = HEADLINE_LEAD.length;
+    const TAIL_LEN = HEADLINE_TAIL.length;
+    const TOTAL = FULL.length;
+    let rangePx = 1;
+    let displayed = TOTAL;
+    let rafId = null;
+    let lastStepAt = 0;
+    let caretAnchor = null;
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+
+    function measureRange(){
+      rangePx = Math.max(1, Math.round(heroEl.offsetHeight * CONFIG.scrollType.rangeHeroRatio));
+    }
+    function targetCount(){
+      const progress = Math.min(1, Math.max(0, scrollY / rangePx));
+      return TOTAL - Math.round(progress * TOTAL);
+    }
+    /* Word boundaries for the word-wise steps: deleting jumps to
+       the start of the word at the frontier (trailing spaces are
+       consumed first, as Ctrl+Backspace does); typing jumps to
+       the start of the following word. The final period counts
+       as part of the last word. */
+    function prevWordStart(n){
+      let i = n;
+      while(i > 0 && FULL.charAt(i - 1) === ' ') i--;
+      while(i > 0 && FULL.charAt(i - 1) !== ' ') i--;
+      return i;
+    }
+    function nextWordEnd(n){
+      let i = n;
+      while(i < TOTAL && FULL.charAt(i) !== ' ') i++;
+      while(i < TOTAL && FULL.charAt(i) === ' ') i++;
+      return i;
+    }
+    function render(){
+      const leadText = FULL.slice(0, Math.min(displayed, LEAD_LEN));
+      const tailText = FULL.slice(LEAD_LEN, Math.min(displayed, LEAD_LEN + TAIL_LEN));
+      const periodText = displayed > LEAD_LEN + TAIL_LEN ? '.' : '';
+      if(headlineLead.textContent !== leadText) headlineLead.textContent = leadText;
+      if(headlineTail.textContent !== tailText) headlineTail.textContent = tailText;
+      if(headlinePeriod.textContent !== periodText) headlinePeriod.textContent = periodText;
+      // The caret sits at the text frontier while the headline is
+      // incomplete; once the headline is complete and settled it
+      // is removed, mirroring the end state of the intro.
+      if(displayed >= TOTAL){
+        if(caret.parentNode) caret.remove();
+        caretAnchor = null;
+      } else {
+        const anchor = displayed >= LEAD_LEN ? headlineTail : headlineLead;
+        if(caretAnchor !== anchor){ anchor.after(caret); caretAnchor = anchor; }
+      }
+    }
+    function chaseTick(now){
+      const target = targetCount();
+      if(displayed === target){
+        rafId = null;
+        render();
+        return;
+      }
+      const gap = target - displayed;
+      const wordWise = Math.abs(gap) > CONFIG.scrollType.wordJumpGapChars;
+      // Character steps are jittered so the cadence feels human;
+      // word steps keep a steady, faster rhythm.
+      const interval = wordWise ? CONFIG.scrollType.wordStepMs
+        : CONFIG.scrollType.charStepMs * (1 + (Math.random() * 2 - 1) * CONFIG.scrollType.cadenceJitter);
+      if(now - lastStepAt >= interval){
+        lastStepAt = now;
+        if(wordWise) displayed = gap < 0 ? prevWordStart(displayed) : nextWordEnd(displayed);
+        else displayed += gap < 0 ? -1 : 1;
+        render();
+      }
+      rafId = requestAnimationFrame(chaseTick);
+    }
+    function wake(){
+      if(rafId === null && displayed !== targetCount()) rafId = requestAnimationFrame(chaseTick);
+    }
+    function arm(){
+      measureRange();
+      render();
+      wake();
+      addEventListener('scroll', wake, {passive:true});
+      let rz;
+      addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(()=>{ measureRange(); wake(); }, CONFIG.scrollType.resizeDebounceMs); });
+    }
+    // Inert until the intro reveal completes (see initIntro).
+    document.addEventListener('intro:revealed', arm, {once:true});
+  }
+
+  /* Bootstrap: the systems start in the order they previously
+     executed as inline code — the intro first, so the headline
+     begins typing immediately. */
+  initIntro();
+  initMarquee();
+  initReveal();
+  initRain();
+  initScrollEffects();
+  initScrollTypewriter();
+})();
+</script>
+</body>
+</html>
